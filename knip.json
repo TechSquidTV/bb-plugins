@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["workspace.test.ts"]
+    },
+    "plugins/*": {
+      "entry": [
+        "tests/setup.ts",
+        "src/{server.ts,app.ts,app.tsx,host.ts}",
+        "tests/**/*.test.{ts,tsx}",
+        "examples/*.ts",
+        "examples/*/server.ts"
+      ],
+      "project": ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}", "examples/**/*.ts"]
+    },
+    "packages/*": {
+      "entry": ["src/index.ts", "tests/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"]
+    }
+  }
+}

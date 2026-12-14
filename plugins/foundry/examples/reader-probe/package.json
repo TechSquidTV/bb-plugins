@@ -1,0 +1,24 @@
+{
+  "name": "bb-plugin-trigger-reader-probe",
+  "version": "0.1.0",
+  "private": true,
+  "keywords": [
+    "bb-plugin"
+  ],
+  "type": "module",
+  "dependencies": {
+    "bb-plugin-foundry": "file:../.."
+  },
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Trigger Reader Probe",
+    "description": "Example consumer that reads Foundry firings on demand and checkpoints them locally. Takes no action.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts"
+  }
+}

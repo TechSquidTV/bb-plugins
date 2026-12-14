@@ -1,0 +1,78 @@
+{
+  "name": "bb-plugin-workspace-tree",
+  "version": "0.0.0",
+  "description": "Browse the active thread’s files, follow Git changes, and organize folders from BB’s right panel.",
+  "keywords": [
+    "bb-plugin",
+    "explorer",
+    "file-tree",
+    "git",
+    "worktrees"
+  ],
+  "homepage": "https://github.com/techsquidtv/bb-plugins/tree/main/plugins/workspace-tree#readme",
+  "bugs": {
+    "url": "https://github.com/techsquidtv/bb-plugins/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techsquidtv/bb-plugins.git",
+    "directory": "plugins/workspace-tree"
+  },
+  "files": [
+    "LICENSE",
+    "dist/*.js",
+    "dist/*.json",
+    "dist/*.css",
+    "dist/chunks/*.js",
+    "THIRD_PARTY_NOTICES.txt",
+    "screenshots",
+    "material/LICENSE",
+    "seti/ThirdPartyNotices.txt",
+    "VSCode-LICENSE.txt",
+    "PLUGIN_OVERVIEW.md"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "bb plugin build",
+    "icons": "node scripts/material.ts"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "lucide-react": "^1.91.0",
+    "minimatch": "^11.0.13",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@radix-ui/react-context-menu": "^2.4.2",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "bb-plugins-ui": "workspace:*",
+    "material-icon-theme": "5.41.0",
+    "react": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Workspace Tree",
+    "description": "Browse the active thread’s files, follow Git changes, and organize folders from BB’s right panel.",
+    "branding": {
+      "icon": "Folder"
+    },
+    "server": "./src/server.ts",
+    "app": "./src/app.tsx",
+    "host": "./src/host.ts"
+  },
+  "bbMarketplace": {
+    "category": "file-viewers-and-editors",
+    "screenshots": [
+      "./screenshots/explorer.png",
+      "./screenshots/material-menu.png"
+    ]
+  }
+}

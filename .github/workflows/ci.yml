@@ -1,0 +1,38 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+  workflow_call:
+    outputs:
+      mode:
+        description: Changesets action for a verified push to main
+        value: ${{ jobs.verify.outputs.mode }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: verify-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm check
+      - run: pnpm bb:types:check
+      - name: Verify generated icon assets
+        run: |
+          pnpm -r --if-present run icons
+          git diff --exit-code --stat -- plugins
+      - run: pnpm release:check
+      - run: pnpm --filter bb-plugin-foundry check:reader
+      - id: plan
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2

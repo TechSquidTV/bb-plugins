@@ -1,0 +1,33 @@
+{
+  "name": "techsquidtv-bb-plugins",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "vp fmt --check && pnpm lint && pnpm typecheck && pnpm knip && pnpm test",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "typecheck": "tsc -p tsconfig.json && pnpm -r exec tsc --noEmit",
+    "knip": "knip --no-config-hints",
+    "test": "vp test run",
+    "build": "vp run -r --cache build",
+    "bb:types": "pnpm --filter './plugins/*' exec bb plugin types",
+    "bb:types:check": "bb --version && pnpm bb:types --check",
+    "bb:publish:check": "pnpm --filter './plugins/*' --filter '!bb-plugin-foundry' exec bb plugin publish --check",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release:check": "pnpm build && pnpm bb:publish:check",
+    "release": "pnpm release:check && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@types/node": "catalog:",
+    "bb-app": "catalog:",
+    "knip": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": "^22.19.0 || ^24.11.0 || ^26.0.0"
+  },
+  "packageManager": "pnpm@12.28.0"
+}

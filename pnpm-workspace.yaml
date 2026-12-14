@@ -1,0 +1,28 @@
+packages:
+  - plugins/*
+  - packages/*
+
+catalog:
+  "@changesets/cli": 3.2.0
+  "@types/node": 22.20.8
+  "@types/react": ^19.0.0
+  "@types/react-dom": ^19.0.0
+  bb-app: 0.52.0
+  better-sqlite3: 13.0.3
+  cron-parser: ^5.10.7
+  hono: ^4.13.23
+  knip: 6.56.0
+  react: ^19.0.0
+  react-dom: ^19.0.0
+  typescript: 7.0.2
+  vite-plus: 1.10.0
+  zod: ^4.6.5
+
+allowBuilds:
+  "@parcel/watcher": false
+  node-pty: false
+  better-sqlite3: false
+
+minimumReleaseAgeExclude:
+  - knip@6.56.0
+  - minimatch@11.0.13

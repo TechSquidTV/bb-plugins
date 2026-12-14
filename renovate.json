@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "enabledManagers": ["npm", "github-actions"],
+  "semanticCommits": "enabled",
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Keep Node support and CI aligned with the BB and Vite+ engine ranges.",
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["@types/node", "actions/node-versions"],
+      "allowedVersions": "<23"
+    },
+    {
+      "description": "BB owns the SDK version and runtime shim declarations. Update with pnpm bb:types.",
+      "matchPackageNames": ["@get-bb/plugin-sdk", "@radix-ui/react-context-menu"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["bb-app"],
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": [
+        "Run `pnpm bb:types` and `pnpm install`. Check plugin engines and include changesets for affected plugins."
+      ]
+    },
+    {
+      "matchPackageNames": ["material-icon-theme"],
+      "prBodyNotes": [
+        "Run `pnpm --filter bb-plugin-workspace-tree icons`, review the license and add a plugin changeset."
+      ]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchPackageNames": ["@changesets/cli", "typescript", "knip", "vite-plus"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "workspace tooling"
+    },
+    {
+      "matchManagers": ["npm"],
+      "minimumReleaseAge": "3 days"
+    }
+  ]
+}

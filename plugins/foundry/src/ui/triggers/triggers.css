@@ -1,0 +1,627 @@
+/*
+ * The panel: editor, detail, list and subscribers, then panel-wide rules. The panel imports this
+ * sheet after every feature it renders, so these rules keep winning ties with feature rules.
+ */
+.trg-source-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+}
+.trg-source-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--foreground);
+}
+.trg-source-title strong {
+  min-width: 0;
+}
+.trg-form .trg-clause-control {
+  display: inline-flex;
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  max-inline-size: 22rem;
+}
+.trg-form .trg-clause-control select {
+  inline-size: 100%;
+  min-block-size: 2rem;
+  margin: 0;
+}
+.trg-clause-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 1.75rem;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--bbui-border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* Conditions sit side by side and wrap; larger groups take a full row. */
+.trg-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 0.75rem;
+  min-inline-size: 0;
+}
+.trg-form .trg-conditions > label {
+  display: grid;
+  flex: 1 1 10rem;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  max-inline-size: 16rem;
+  font-size: 0.8125rem;
+}
+.trg-form .trg-conditions > label select {
+  inline-size: 100%;
+  min-block-size: 2rem;
+  margin: 0;
+}
+.trg-conditions > :is(.trg-wide, fieldset, section, .trg-actions) {
+  flex: 1 1 100%;
+  max-inline-size: none;
+}
+
+.trg-outputs .trg-disclosure > div {
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--bbui-border);
+}
+.trg-output-row {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  inline-size: calc(100% - 1.5rem);
+  padding-block: 0.25rem;
+}
+
+/* The value sits beside its own chip, never across the card from it. */
+.trg-output-row code {
+  overflow-wrap: anywhere;
+}
+.trg-outputs h4 {
+  margin: 0.875rem 0 0.25rem;
+  color: var(--bbui-muted);
+  font-size: 0.8125rem;
+}
+.trg-output-actions {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding-block-end: 0.25rem;
+  border-block-end: 1px solid var(--bbui-border);
+}
+.trg-outputs .trg-disclosure .trg-disclosure {
+  margin-inline-start: 1.25rem;
+}
+
+/* Heading, then the insert target on its own labelled row. */
+.trg-outputs {
+  display: grid;
+  gap: 0.5rem;
+}
+.trg-outputs > label {
+  display: grid;
+  gap: 0.125rem;
+}
+.trg-outputs > label small {
+  color: var(--bbui-muted);
+  font-weight: 400;
+}
+.trg-output-actions .bbui-button {
+  min-height: 1.5rem;
+  padding-block: 0;
+  font-size: 0.75rem;
+}
+.trg-provider-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.trg-simulated {
+  color: var(--bbui-muted);
+  font-size: 0.75rem;
+}
+.trg-plugin-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.trg-plugin-name strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.trg-plugin-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+}
+.trg-plugin-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.trg-subscribers > li {
+  flex-wrap: wrap;
+}
+.trg-subscribers > li > .trg-stack {
+  flex: 1 1 14rem;
+}
+
+/* Trigger detail: a compact header that leads with what happens, technical facts under Details. */
+.trg-detail-head {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+.trg-detail-head .trg-detail-title {
+  gap: 0.375rem 0.75rem;
+}
+.trg-detail-head .trg-detail-title h2 {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+.trg-detail-head .trg-detail-title .trg-actions {
+  gap: 0.375rem;
+}
+.trg-detail-head > .trg-meta {
+  gap: 0.375rem;
+}
+.trg-panel .trg-when-then {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.375rem 0.5rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.5rem;
+  background: var(--card, var(--bbui-background));
+}
+.trg-when-then dt {
+  color: var(--bbui-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.trg-when-then dd {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.trg-when-then dd .trg-muted {
+  font-size: 0.75rem;
+}
+.trg-detail-more {
+  min-inline-size: 0;
+}
+.trg-detail-more > .trg-summary {
+  color: var(--bbui-muted);
+  font-size: 0.75rem;
+}
+.trg-detail-more > .trg-summary:hover {
+  color: inherit;
+}
+.trg-detail-more[data-expanded="true"] {
+  display: grid;
+  gap: 0.5rem;
+}
+.trg-detail-more[data-expanded="true"] > .trg-summary {
+  margin-block-end: 0.125rem;
+}
+.trg-detail-more .trg-facts {
+  font-size: 0.75rem;
+}
+.trg-detail-more .trg-task-summary {
+  margin: 0;
+}
+.trg-instructions {
+  margin: 0;
+  max-block-size: 10rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+
+@container (max-width: 31rem) {
+  .trg-panel .trg-when-then {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+  .trg-when-then dd + dt {
+    margin-block-start: 0.375rem;
+  }
+}
+
+.trg-panel .trg-main-tabs {
+  flex-wrap: wrap;
+  gap: 0 0.875rem;
+}
+.trg-main-tabs .trg-alert-toggle {
+  margin-inline-start: auto;
+  padding-inline: 0.375rem;
+}
+.trg-main-tabs .trg-alert-toggle[aria-pressed="true"] {
+  background: var(--bbui-active);
+  color: inherit;
+  border-block-end-color: currentColor;
+}
+.trg-more {
+  position: relative;
+}
+.trg-more-options {
+  position: absolute;
+  z-index: 12;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 0.25rem);
+  display: grid;
+  min-inline-size: 9.5rem;
+  border: 1px solid var(--bbui-border);
+  background: var(--popover, var(--bbui-background));
+  box-shadow: var(--bbui-shadow);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+.trg-more-options .bbui-button {
+  justify-content: start;
+}
+
+/* Layout helpers and resets that feature rules on the same element must not override. */
+.trg-header,
+.trg-toolbar,
+.trg-actions,
+.trg-meta,
+.trg-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.trg-header {
+  gap: 0.375rem;
+}
+.trg-panel :is(input, select) {
+  min-height: 1.875rem;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  color: inherit;
+  background: var(--bbui-background);
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.375rem;
+  font: inherit;
+}
+.trg-panel select {
+  appearance: auto;
+}
+.trg-panel {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.trg-panel :is(p, h2, h3, ul, dl, dd),
+.trg-settings :is(p, h2) {
+  margin: 0;
+}
+.trg-panel h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.trg-panel ul {
+  list-style: none;
+  padding: 0;
+}
+.trg-detail,
+.trg-review {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  min-block-size: 0;
+  padding: 1rem;
+  scroll-padding-block: 1rem 5rem;
+}
+.trg-page {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+}
+.trg-page:has(.trg-template-form),
+.trg-review .trg-page {
+  max-inline-size: 48rem;
+}
+.trg-back {
+  margin-block-end: 1rem;
+}
+.trg-detail-tabs {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.trg-project-name {
+  overflow-wrap: anywhere;
+}
+.trg-detail-title {
+  align-items: flex-start;
+}
+.trg-detail-content {
+  container-type: inline-size;
+}
+.trg-onboarding {
+  padding: clamp(2rem, 12vh, 7rem) 1.25rem 2rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  text-align: center;
+  margin-inline: auto;
+  max-inline-size: 33rem;
+}
+.trg-onboarding .trg-actions {
+  justify-content: center;
+  margin-block-start: 0.375rem;
+}
+.trg-onboarding h2 {
+  color: var(--bbui-foreground);
+}
+.trg-onboarding > .trg-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.trg-pause-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  border-block-end: 1px solid var(--bbui-border);
+  padding: 0.375rem 0.75rem;
+  background: var(--bbui-hover);
+}
+.trg-pause-banner > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.trg-stack {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.trg-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.5rem;
+  inline-size: min(100%, 34rem);
+}
+.trg-form label {
+  font-weight: 500;
+}
+.trg-form label select {
+  display: block;
+  margin-block-start: 0.25rem;
+}
+.trg-form :is(select, input) {
+  max-inline-size: 100%;
+  width: min(100%, 22rem);
+}
+.trg-form > label:has(select) {
+  inline-size: 100%;
+}
+.trg-form .trg-card,
+.trg-form .trg-actions {
+  margin-block-start: 0.25rem;
+}
+.trg-form :is(label, p, .trg-card) {
+  overflow-wrap: anywhere;
+}
+.trg-form input[readonly] {
+  background: var(--bbui-hover);
+}
+.trg-tabs {
+  display: flex;
+  gap: 1rem;
+  border-block-end: 1px solid var(--bbui-border);
+  margin-block-start: 0.25rem;
+}
+.trg-tabs button {
+  padding: 0.5rem 0.125rem;
+  border-block-end: 2px solid transparent;
+  color: var(--bbui-muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+.trg-tabs button[aria-current] {
+  border-block-end-color: var(--bbui-foreground);
+  color: inherit;
+}
+.trg-subscribers > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.trg-subscribers .trg-stack {
+  gap: 0.125rem;
+}
+
+/* Plugin IDs affected by a change, one copyable ID per row. */
+.trg-id-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 480px) {
+  .trg-header-new-label,
+  .trg-header-settings-label {
+    display: none;
+  }
+  .trg-header .bbui-button {
+    min-width: 1.875rem;
+    padding: 0.25rem;
+  }
+}
+
+.trg-main-tabs {
+  flex: none;
+  margin: 0;
+  padding-inline: 1rem;
+}
+.trg-browser:not([hidden]) {
+  display: contents;
+}
+.trg-review .trg-field-list {
+  margin-block-start: 0.5rem;
+}
+.trg-review .trg-card {
+  max-width: 100%;
+}
+.trg-onboarding p {
+  max-inline-size: 25rem;
+}
+.trg-editor {
+  align-content: start;
+  min-width: 0;
+}
+.trg-editor > .trg-save {
+  inline-size: 100%;
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 2;
+  background: var(--bbui-background);
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--bbui-border);
+  box-shadow: 0 1rem 0 var(--bbui-background);
+}
+.trg-template-form {
+  display: block;
+  max-inline-size: 48rem;
+  container-type: inline-size;
+}
+.trg-template-form .trg-editor {
+  inline-size: 100%;
+  gap: 1rem;
+}
+.trg-basics {
+  display: grid;
+  align-items: end;
+  gap: 0.625rem;
+  inline-size: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+.trg-basics > * {
+  min-width: 0;
+}
+.trg-basics:has([role="alert"]) {
+  align-items: start;
+}
+.trg-name-field,
+.trg-project-field,
+.trg-basics label {
+  display: grid;
+  gap: 0.25rem;
+}
+.trg-basics .trg-picker {
+  margin: 0;
+}
+.trg-basics input {
+  min-block-size: 2rem;
+}
+.trg-basics input,
+.trg-basics .trg-picker {
+  inline-size: 100%;
+}
+.trg-basics .trg-picker .trg-picker-input {
+  margin: 0;
+}
+.trg-technical {
+  color: var(--bbui-muted);
+  font-size: 0.75rem;
+}
+.trg-technical[data-expanded="true"] > div > *,
+.trg-preview-task[data-expanded="true"] > div > * {
+  margin-block-end: 0.375rem;
+}
+.trg-generated {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trg-preview-task .trg-generated {
+  padding: 0.875rem;
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.5rem;
+}
+.trg-generated > strong {
+  display: block;
+  font-size: 0.9375rem;
+  margin-block-end: 0.625rem;
+}
+.trg-generated pre {
+  white-space: pre-wrap;
+}
+
+.trg-editor > .trg-clause {
+  position: relative;
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.625rem;
+  padding: 1rem;
+  gap: 0.875rem;
+  background: var(--card, var(--bbui-background));
+}
+.trg-editor .trg-clause-word {
+  font-size: 0.9375rem;
+  color: var(--bbui-primary);
+}
+.trg-editor .trg-clause-word::before {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-end: 0.5rem;
+  background: var(--bbui-active);
+  font-size: 0.75rem;
+  border-radius: 50%;
+  content: "1" / "";
+}
+.trg-editor .trg-task-plan .trg-clause-word::before {
+  content: "2" / "";
+}
+.trg-editor [aria-invalid="true"] {
+  border-color: var(--bbui-danger);
+}
+.trg-editor [data-field-error]:focus-visible {
+  outline: 2px solid var(--bbui-focus);
+  outline-offset: 2px;
+}
+.trg-editor .trg-save .trg-muted {
+  font-size: 0.75rem;
+  margin-inline-start: auto;
+}
+.trg-editor .trg-technical {
+  padding-block-start: 0.375rem;
+}
+.trg-editor .trg-basics input {
+  width: 100%;
+}
+@container (max-width:32rem) {
+  .trg-editor > .trg-clause {
+    padding: 0.75rem;
+  }
+  .trg-editor .trg-save .trg-muted {
+    display: none;
+  }
+  .trg-editor .trg-clause-control {
+    max-inline-size: none;
+  }
+}

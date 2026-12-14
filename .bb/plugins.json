@@ -1,0 +1,19 @@
+{
+  "$schema": "https://getbb.app/schemas/plugins.schema.json",
+  "schemaVersion": 1,
+  "name": "techsquidtv-bb-plugins",
+  "plugins": [
+    {
+      "name": "sentry-traces",
+      "source": "./plugins/sentry-traces"
+    },
+    {
+      "name": "foundry",
+      "source": "./plugins/foundry"
+    },
+    {
+      "name": "workspace-tree",
+      "source": "./plugins/workspace-tree"
+    }
+  ]
+}

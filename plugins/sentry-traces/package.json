@@ -1,0 +1,78 @@
+{
+  "name": "bb-plugin-sentry-traces",
+  "version": "0.0.0",
+  "description": "Unofficial bb plugin that sends agent traces to Sentry Agent Monitoring over OTLP.",
+  "keywords": [
+    "agent-monitoring",
+    "bb-plugin",
+    "otlp",
+    "sentry",
+    "tracing"
+  ],
+  "homepage": "https://github.com/techsquidtv/bb-plugins/tree/main/plugins/sentry-traces#readme",
+  "bugs": {
+    "url": "https://github.com/techsquidtv/bb-plugins/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techsquidtv/bb-plugins.git",
+    "directory": "plugins/sentry-traces"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.json",
+    "dist/*.css",
+    "dist/chunks/*.js",
+    "skills",
+    "docs",
+    "icons",
+    "screenshots",
+    "PLUGIN_OVERVIEW.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "bb plugin build",
+    "namespaces": "node scripts/model-namespaces.ts"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/node": "catalog:",
+    "better-sqlite3": "catalog:",
+    "cron-parser": "catalog:",
+    "hono": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Sentry Traces [Unofficial]",
+    "description": "Sends agent runs, tool calls, model time and token usage from bb threads to Sentry Agent Monitoring. Off until you add a DSN and turn it on.",
+    "branding": {
+      "icon": "./icons/sentry.svg",
+      "experimental_icons": {
+        "sentry": "./icons/sentry.svg"
+      }
+    },
+    "server": "./src/server.ts",
+    "app": "./src/app.ts",
+    "skills": [
+      "skills"
+    ]
+  },
+  "bbMarketplace": {
+    "category": "token-usage-and-limits",
+    "screenshots": [
+      "./screenshots/agents-dashboard.png",
+      "./screenshots/trace-timeline.png",
+      "./screenshots/settings.png"
+    ]
+  }
+}

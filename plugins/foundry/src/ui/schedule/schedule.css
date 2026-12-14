@@ -1,0 +1,197 @@
+@container (min-width: 27rem) {
+  .trg-segmented .trg-segment span {
+    min-block-size: 2rem;
+  }
+}
+
+.trg-segmented.trg-days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.trg-days .trg-segment span {
+  padding-inline: 0.125rem;
+  font-size: 0.8125rem;
+}
+.trg-segment {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+}
+.trg-segment input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.trg-segment span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  padding: 0.25rem 0.375rem;
+  overflow: hidden;
+  color: inherit;
+  background: var(--bbui-background);
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.375rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trg-segment:hover span {
+  background: var(--bbui-hover);
+}
+.trg-segment input:checked + span {
+  border-color: var(--bbui-primary);
+}
+.trg-segment input:focus-visible + span {
+  outline: 2px solid var(--bbui-focus);
+  outline-offset: 1px;
+}
+.trg-segment input:disabled {
+  cursor: not-allowed;
+}
+.trg-segment input:disabled + span {
+  opacity: 0.6;
+}
+.trg-schedule-fields,
+.trg-schedule-times,
+.trg-schedule-preview {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.trg-schedule-fields {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.5rem;
+}
+.trg-schedule-fields legend {
+  padding-inline: 0.25rem;
+  font-weight: 600;
+}
+.trg-schedule-fields .trg-schedule-choices {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.trg-schedule-fields .trg-schedule-choices > legend {
+  padding: 0 0 0.25rem;
+  font-weight: 400;
+}
+.trg-clock-fields {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 27rem) {
+  .trg-clock-fields {
+    grid-template-columns: minmax(10rem, 2fr) minmax(0, 3fr);
+  }
+  .trg-schedule-fields .trg-clock-fields input {
+    min-block-size: 2rem;
+  }
+}
+
+.trg-schedule-fields .trg-schedule-time {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+.trg-schedule-fields .trg-schedule-time input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  margin: 0;
+}
+.trg-schedule-fields .trg-clock-fields input {
+  max-inline-size: 100%;
+}
+.trg-schedule-fields input[aria-invalid="true"] {
+  border-color: var(--bbui-danger);
+}
+.trg-schedule-fields p {
+  margin: 0;
+}
+.trg-schedule-time .trg-picker {
+  inline-size: 100%;
+  margin-block-start: 0;
+}
+.trg-zone-note {
+  color: var(--bbui-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.trg-schedule-preview {
+  gap: 0.375rem;
+}
+.trg-schedule-next {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.trg-schedule-next time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.trg-schedule-more .trg-summary {
+  min-block-size: 2.75rem;
+  color: var(--bbui-primary);
+}
+.trg-schedule-times table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.trg-schedule-times :is(caption, th, td) {
+  text-align: start;
+}
+.trg-schedule-times caption {
+  font-weight: 600;
+}
+.trg-schedule-times :is(th, td) {
+  padding: 0.375rem 0.5rem;
+  border-block-end: 1px solid var(--bbui-border);
+}
+.trg-schedule-times th {
+  color: var(--bbui-muted);
+  font-weight: 500;
+}
+
+/* The device zone is the default; show it as one quiet line with a Change control. */
+.trg-zone-default {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+.trg-zone-default .trg-zone-label {
+  grid-column: 1 / -1;
+}
+.trg-zone-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  min-inline-size: 0;
+  min-block-size: 2rem;
+  overflow-wrap: anywhere;
+}
+.trg-zone-current strong {
+  font-weight: 500;
+}
+.trg-zone-change {
+  justify-self: end;
+  min-block-size: 2rem;
+  white-space: nowrap;
+}

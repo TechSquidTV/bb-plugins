@@ -1,0 +1,100 @@
+{
+  "name": "bb-plugin-foundry",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Define reusable workers, review changes and automate project events with Open Factory Spec definitions.",
+  "keywords": [
+    "automation",
+    "bb-plugin",
+    "schedules",
+    "tasks",
+    "webhooks"
+  ],
+  "homepage": "https://github.com/techsquidtv/bb-plugins/tree/main/plugins/foundry#readme",
+  "bugs": {
+    "url": "https://github.com/techsquidtv/bb-plugins/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techsquidtv/bb-plugins.git",
+    "directory": "plugins/foundry"
+  },
+  "files": [
+    "LICENSE",
+    "OFS-LICENSE",
+    "dist/*.js",
+    "dist/*.json",
+    "dist/*.css",
+    "dist/chunks/*.js",
+    "icons",
+    "skills",
+    "docs",
+    "examples/*.ts",
+    "examples/reader-probe/{server.ts,icon.svg,package.json}",
+    "src/client.ts",
+    "src/contract.ts",
+    "src/core",
+    "src/webhooks/limits.ts",
+    "PLUGIN_OVERVIEW.md"
+  ],
+  "type": "module",
+  "exports": {
+    "./client": "./src/client.ts"
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "check:reader": "node scripts/check-reader.ts"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.9.0",
+    "ajv": "8.20.0",
+    "cron-parser": "catalog:",
+    "yaml": "2.9.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@opentelemetry/sdk-trace-base": "2.12.1",
+    "@tanstack/react-query": "5.108.7",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "bb-plugins-ui": "workspace:*",
+    "better-sqlite3": "catalog:",
+    "happy-dom": "21.0.4",
+    "hono": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "standardwebhooks": "1.4.2",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Foundry",
+    "description": "Define reusable workers, review changes and automate project events with Open Factory Spec definitions.",
+    "branding": {
+      "icon": "./icons/factory.svg",
+      "experimental_icons": {
+        "webhook": "./icons/webhook.svg",
+        "bb": "./icons/bb.svg",
+        "sentry": "./icons/sentry.svg",
+        "factory": "./icons/factory.svg"
+      }
+    },
+    "server": "./src/server.ts",
+    "skills": [
+      "skills"
+    ],
+    "app": "./src/app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "tasks-and-workflows"
+  }
+}

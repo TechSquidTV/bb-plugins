@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "bb-plugin-foundry/client": ["./src/client.ts"]
+    }
+  },
+  "include": ["src", "tests", "examples", "scripts"]
+}

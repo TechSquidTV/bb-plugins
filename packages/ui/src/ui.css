@@ -1,0 +1,137 @@
+/*
+ * Theme tokens and the rules for the shared primitives. A plugin imports this stylesheet once, before
+ * its own, and puts `bbui` on each root element it renders. Dialogs carry the tokens themselves.
+ */
+.bbui,
+.bbui-dialog {
+  --bbui-foreground: var(--foreground, light-dark(#151821, #f2f3f5));
+  --bbui-muted: var(--muted-foreground, #6b7280);
+  --bbui-border: var(--border, #d2d5db);
+  --bbui-hover: var(--state-hover, var(--muted, #e9ebef));
+  --bbui-active: var(--surface-selected, color-mix(in srgb, var(--bbui-primary) 12%, var(--bbui-background)));
+  --bbui-primary: var(--timeline-accent, var(--primary, #2563eb));
+  --bbui-background: var(--background, #fff);
+  --bbui-danger: var(--destructive-text, var(--destructive, light-dark(#b91c1c, #ff9696)));
+  --bbui-success: var(--success-text, var(--success, light-dark(#12643b, #77dbac)));
+  --bbui-warning: var(--warning-text, var(--warning, light-dark(#8a5005, #f4c07c)));
+  --bbui-focus: var(--ring, var(--bbui-primary));
+  --bbui-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  color: var(--foreground, #151821);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+:is(.bbui, .bbui-dialog) :is(button, input, select):focus-visible {
+  outline: 2px solid var(--bbui-focus);
+  outline-offset: -2px;
+}
+
+.bbui-button {
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  gap: 0.375rem;
+  min-height: 1.875rem;
+  padding: 0.25rem 0.625rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.375rem;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bbui-button[data-tone="ghost"] {
+  border-color: transparent;
+}
+.bbui-button[data-tone="primary"] {
+  background: var(--bbui-primary);
+  color: var(--background, #fff);
+  border-color: transparent;
+}
+.bbui-button[data-tone="danger"] {
+  background: var(--destructive, light-dark(#b91c1c, #ff9696));
+  color: var(--destructive-foreground, #fff);
+  border-color: transparent;
+}
+.bbui-button:hover:not(:disabled) {
+  background: var(--bbui-hover);
+}
+.bbui-button:is([data-tone="primary"], [data-tone="danger"]):hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+.bbui-button[data-tone="primary"]:hover:not(:disabled) {
+  background: var(--bbui-primary);
+}
+.bbui-button[data-tone="danger"]:hover:not(:disabled) {
+  background: var(--destructive, light-dark(#b91c1c, #ff9696));
+}
+.bbui-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.bbui-button[aria-pressed="true"] {
+  background: var(--bbui-active);
+}
+
+.bbui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.bbui-dialog {
+  width: min(calc(100% - 1.5rem), 28rem);
+  max-height: calc(100% - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--popover, var(--bbui-background));
+  border: 1px solid var(--bbui-border);
+  border-radius: 0.625rem;
+}
+.bbui-dialog[open] {
+  display: grid;
+  gap: 0.75rem;
+}
+.bbui-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.bbui-dialog :is(p, h2, dl, dd) {
+  margin: 0;
+}
+.bbui-dialog h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.bbui-dialog p {
+  overflow-wrap: anywhere;
+}
+.bbui-dialog .bbui-actions {
+  justify-content: end;
+}
+/* A dialog shown over BB's own menus, which mount outside the browser's modal top layer. */
+.bbui-host-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / 45%);
+  display: grid;
+  place-items: center;
+}
+.bbui-host-dialog .bbui-dialog {
+  position: relative;
+  max-height: calc(100dvh - 1.5rem);
+}
+
+.bbui-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bbui-feedback [role="alert"] {
+  color: var(--bbui-danger);
+}
