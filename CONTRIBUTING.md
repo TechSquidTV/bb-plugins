@@ -27,7 +27,8 @@ Scripts use the pinned local Vite+ and bb-app CLIs. No running BB server is requ
 3. Add `{ "name": "notes", "source": "./plugins/notes" }` to the collection's `plugins` array.
    Set a public npm name, `"version": "0.0.0"`, `"license": "MIT"`, repository URL and repository directory.
    Add the MIT license with the plugin's copyright notice. Include
-   `"files": ["dist", "LICENSE", "PLUGIN_OVERVIEW.md", "icons", "screenshots", "skills"]`, adjusting paths for actual assets.
+   `"files": ["dist", "src", "LICENSE", "PLUGIN_OVERVIEW.md", "icons", "screenshots", "skills"]`, adjusting paths for actual assets.
+   Always ship `src`: BB refuses to install a package whose `bb.server`, `bb.app` or `bb.host` file is missing.
    Keep the `bb-plugin` keyword for marketplace discovery and fill out branding, description and marketplace category.
 4. Run `pnpm install`, `pnpm bb:types` and reinstall if pins change. Put tests in `tests/**/*.test.{ts,tsx}`
    and import test APIs from `vite-plus/test`. Each plugin resolves its own SDK Vitest global setup and can add a local `tests/setup.ts`.
