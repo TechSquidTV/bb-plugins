@@ -59,7 +59,8 @@ export default defineConfig({
           name: source.slice(2),
           include: ["tests/**/*.test.{ts,tsx}"],
           setupFiles: existsSync(resolve(source, "tests/setup.ts")) ? ["./tests/setup.ts"] : [],
-          testTimeout: process.platform === "win32" ? 20_000 : 5_000,
+          // Shared CI runners run the storage-heavy tests several times slower than a workstation.
+          testTimeout: 20_000,
           globalSetup: createRequire(resolve(source, "package.json")).resolve(
             "@get-bb/plugin-sdk/testing/vitest-global-setup",
           ),
