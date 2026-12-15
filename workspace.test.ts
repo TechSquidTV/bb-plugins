@@ -33,7 +33,8 @@ for (const manifest of manifests) {
     expect(pkg).toMatchObject({
       name: `bb-plugin-${basename(directory)}`,
       license: "MIT",
-      repository: { directory },
+      // npm provenance compares this with the GitHub repository, and the comparison is case-sensitive.
+      repository: { url: "git+https://github.com/TechSquidTV/bb-plugins.git", directory },
       scripts: { build: "bb plugin build" },
     });
     expect(pkg).toMatchObject({

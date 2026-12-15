@@ -16,7 +16,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/techsquidtv/bb-plugins.git",
+    "url": "git+https://github.com/TechSquidTV/bb-plugins.git",
     "directory": "plugins/sentry-traces"
   },
   "files": [
