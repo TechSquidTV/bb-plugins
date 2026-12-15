@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-workspace-tree",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Browse the active thread’s files, follow Git changes, and organize folders from BB’s right panel.",
   "keywords": [
     "bb-plugin",
