@@ -1,5 +1,11 @@
 # bb-plugin-sentry-traces
 
+## 0.1.1
+
+### Patch Changes
+
+- bb7fd3b: Fix installation from npm. The package now ships its `src` entries, which BB requires next to the prebuilt bundles.
+
 ## 0.1.0
 
 ### Minor Changes
