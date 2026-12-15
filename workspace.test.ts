@@ -44,7 +44,13 @@ for (const manifest of manifests) {
       expect(at(pkg, ...field), field.join(".")).toBeTypeOf("string");
     expect(pkg).toHaveProperty("keywords", expect.arrayContaining(["bb-plugin"]));
     // Icons and marketplace screenshots live in the same directories in every plugin, and ship.
-    const shipped = ["LICENSE", "PLUGIN_OVERVIEW.md"];
+    // BB refuses to install a package whose entries are missing, and rebuilds the server from source
+    // when the prebuilt bundle's SDK differs from its own. So the sources ship beside `dist`.
+    const shipped = ["LICENSE", "PLUGIN_OVERVIEW.md", "src"];
+    for (const path of paths(["server", "app", "host"].map((key) => at(pkg, "bb", key)))) {
+      expect(path).toMatch(/^\.\/src\//);
+      expect(existsSync(join(directory, path)), path).toBe(true);
+    }
     const branding = at(pkg, "bb", "branding");
     for (const [folder, files] of [
       ["icons", [...paths(at(branding, "icon")), ...paths(at(branding, "experimental_icons"))]],

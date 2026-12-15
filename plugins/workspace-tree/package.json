@@ -25,6 +25,7 @@
     "dist/*.json",
     "dist/*.css",
     "dist/chunks/*.js",
+    "src",
     "THIRD_PARTY_NOTICES.txt",
     "screenshots",
     "material/LICENSE",
