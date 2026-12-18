@@ -78,6 +78,7 @@ describe("architecture", () => {
     const allowed = new Set([
       "server.ts",
       "cli.ts",
+      "dashboard-rpc.ts",
       "settings.ts",
       "storage.ts",
       "export/host-info.ts",

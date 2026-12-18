@@ -1,7 +1,8 @@
 /**
  * Frontend entry for bb's UI: adds a "View in Sentry" action to every thread
  * menu when the `organization` setting is configured and the thread's project
- * is not excluded from trace export.
+ * is not excluded from trace export, and offers the Sentry dashboard on the
+ * settings page, in the command palette and in a one-time tip card.
  */
 import {
   definePluginApp,
@@ -13,6 +14,7 @@ import {
   type PluginThreadActionTarget,
 } from "@get-bb/plugin-sdk/app";
 import { conversationUrl, parseOrganization } from "./links";
+import { DashboardSettings, DashboardTip, openDashboardChat } from "./ui/dashboard";
 import { projectIds } from "./projects";
 
 /** Manifest-declared monochrome Sentry glyph (`bb.branding.experimental_icons`). */
@@ -67,4 +69,16 @@ export default definePluginApp((app) => {
     useData: useLinkActionData,
     item: ({ thread, data, navigate }) => buildViewInSentryAction(thread, data, navigate),
   });
+  app.slots.settingsSection({
+    id: "dashboard",
+    title: "Sentry dashboard",
+    description: "Chart your bb agents in Sentry.",
+    component: DashboardSettings,
+  });
+  app.commands.register({
+    id: "create-dashboard",
+    title: "Sentry Traces: Create dashboard",
+    run: ({ navigate }) => openDashboardChat(navigate),
+  });
+  app.slots.experimental_appOverlay({ id: "dashboard-tip", component: DashboardTip });
 });
