@@ -1,0 +1,436 @@
+{
+  "title": "bb Agents",
+  "labels": {
+    "gen_ai.response.model": "Model",
+    "bb.provider.id": "Agent",
+    "gen_ai.tool.name": "Tool",
+    "bb.command.category": "Category",
+    "bb.command.program": "Program",
+    "bb.turn.status": "Status",
+    "bb.turn.cause": "Started by",
+    "span.description": "Reason",
+    "bb.rate_limit.window": "Window",
+    "bb.rate_limit.window_status": "Status",
+    "gen_ai.agent.name": "Subagent",
+    "bb.workflow.name": "Workflow",
+    "bb.workflow.status": "Status",
+    "gen_ai.request.reasoning.level": "Reasoning level",
+    "bb.permission_mode": "Permission mode",
+    "bb.project.id": "Project",
+    "count_unique(gen_ai.conversation.id)": "Conversations",
+    "sum(gen_ai.cost.total_tokens)": "Cost (USD)",
+    "sum(gen_ai.usage.total_tokens)": "Tokens",
+    "sum(gen_ai.usage.input_tokens)": "Input tokens",
+    "sum(gen_ai.usage.output_tokens)": "Output tokens",
+    "sum(gen_ai.usage.input_tokens.cached)": "Cached input tokens",
+    "equation|sum(gen_ai.usage.input_tokens.cached) / sum(gen_ai.usage.input_tokens)": "Cache read share",
+    "equation|sum(gen_ai.cost.total_tokens) / count_unique(gen_ai.conversation.id)": "Cost per conversation (USD)",
+    "failure_rate()": "Failure rate",
+    "equation|failure_rate() * count()": "Failures",
+    "p50(span.duration)": "p50 duration",
+    "p95(span.duration)": "p95 duration",
+    "avg(tags[bb.turn.model_ms,number])": "Model time per turn (ms)",
+    "avg(tags[bb.turn.tool_ms,number])": "Tool time per turn (ms)",
+    "gen_ai.conversation.id": "Conversation",
+    "any(bb.thread.title)": "Title",
+    "count_if(gen_ai.operation.type,equals,agent)": "Agent runs",
+    "count_if(gen_ai.operation.type,equals,tool)": "Tool calls",
+    "count_if(span.status,notEquals,ok)": "Errors",
+    "max(timestamp)": "Last active (Unix time)",
+    "trace": "Trace",
+    "equation|p50(tags[gen_ai.context.utilization,number]) * 100": "p50 fullness (%)",
+    "equation|p95(tags[gen_ai.context.utilization,number]) * 100": "p95 fullness (%)",
+    "avg(tags[bb.turn.tool_calls,number])": "Tool calls per turn",
+    "bb.usage.reported": "Usage reported",
+    "sum(tags[bb.turn.tool_errors,number])": "Tool errors"
+  },
+  "widgets": [
+    {
+      "title": "Cost (USD)",
+      "description": "What Sentry priced from the token usage bb sent. Models Sentry has no price for add nothing.",
+      "display": "big_number",
+      "where": "gen_ai.operation.type:ai_client",
+      "aggregates": ["sum(gen_ai.cost.total_tokens)"],
+      "layout": [0, 0, 2, 1]
+    },
+    {
+      "title": "Conversations",
+      "description": "bb threads with at least one turn in the period.",
+      "display": "big_number",
+      "where": "bb.agent.role:turn",
+      "aggregates": ["count_unique(gen_ai.conversation.id)"],
+      "layout": [2, 0, 2, 1]
+    },
+    {
+      "title": "Turns",
+      "description": "Agent turns, not counting subagent runs.",
+      "display": "big_number",
+      "where": "bb.agent.role:turn",
+      "aggregates": ["count()"],
+      "layout": [4, 0, 2, 1]
+    },
+    {
+      "title": "Tokens",
+      "description": "Input, output and cached tokens together.",
+      "display": "big_number",
+      "where": "gen_ai.operation.type:ai_client",
+      "aggregates": ["sum(gen_ai.usage.total_tokens)"],
+      "layout": [0, 1, 2, 1]
+    },
+    {
+      "title": "Tool calls",
+      "description": "Commands, tool calls, file reads and edits, searches and subagent handoffs.",
+      "display": "big_number",
+      "where": "gen_ai.operation.type:tool",
+      "aggregates": ["count()"],
+      "layout": [2, 1, 2, 1]
+    },
+    {
+      "title": "Tool failure rate",
+      "description": "Share of tool calls that failed, such as commands with a non-zero exit code.",
+      "display": "big_number",
+      "where": "gen_ai.operation.type:tool",
+      "aggregates": ["failure_rate()"],
+      "layout": [4, 1, 2, 1]
+    },
+    {
+      "title": "Cost by model",
+      "display": "area",
+      "where": "gen_ai.operation.type:ai_client",
+      "columns": ["gen_ai.response.model"],
+      "aggregates": ["sum(gen_ai.cost.total_tokens)"],
+      "sort": "-sum(gen_ai.cost.total_tokens)",
+      "limit": 8,
+      "layout": [0, 2, 3, 2]
+    },
+    {
+      "title": "Cost by agent",
+      "description": "Grouped by bb agent provider, such as claude-code or codex.",
+      "display": "area",
+      "where": "gen_ai.operation.type:ai_client",
+      "columns": ["bb.provider.id"],
+      "aggregates": ["sum(gen_ai.cost.total_tokens)"],
+      "sort": "-sum(gen_ai.cost.total_tokens)",
+      "limit": 8,
+      "layout": [3, 2, 3, 2]
+    },
+    {
+      "title": "Models",
+      "description": "The equation column is the share of input tokens read from the prompt cache.",
+      "display": "table",
+      "where": "gen_ai.operation.type:ai_client",
+      "columns": ["gen_ai.response.model"],
+      "aggregates": [
+        "count_unique(gen_ai.conversation.id)",
+        "sum(gen_ai.usage.input_tokens)",
+        "sum(gen_ai.usage.output_tokens)",
+        "sum(gen_ai.usage.input_tokens.cached)",
+        "equation|sum(gen_ai.usage.input_tokens.cached) / sum(gen_ai.usage.input_tokens)",
+        "sum(gen_ai.cost.total_tokens)"
+      ],
+      "sort": "-sum(gen_ai.cost.total_tokens)",
+      "limit": 20,
+      "layout": [0, 4, 6, 3]
+    },
+    {
+      "title": "Tokens by model",
+      "display": "area",
+      "where": "gen_ai.operation.type:ai_client",
+      "aggregates": ["sum(gen_ai.usage.total_tokens)"],
+      "layout": [0, 7, 3, 2],
+      "columns": ["gen_ai.response.model"],
+      "sort": "-sum(gen_ai.usage.total_tokens)",
+      "limit": 8
+    },
+    {
+      "title": "Spend by agent",
+      "description": "The equation column is the average cost of a conversation.",
+      "display": "table",
+      "where": "gen_ai.operation.type:ai_client",
+      "columns": ["bb.provider.id"],
+      "aggregates": [
+        "count_unique(gen_ai.conversation.id)",
+        "sum(gen_ai.usage.total_tokens)",
+        "sum(gen_ai.cost.total_tokens)",
+        "equation|sum(gen_ai.cost.total_tokens) / count_unique(gen_ai.conversation.id)"
+      ],
+      "sort": "-sum(gen_ai.cost.total_tokens)",
+      "limit": 10,
+      "layout": [3, 7, 3, 2]
+    },
+    {
+      "title": "Conversations over time",
+      "display": "line",
+      "where": "bb.agent.role:turn",
+      "aggregates": ["count_unique(gen_ai.conversation.id)"],
+      "layout": [0, 9, 3, 2]
+    },
+    {
+      "title": "Turns by status",
+      "description": "completed, interrupted or failed.",
+      "display": "area",
+      "where": "bb.agent.role:turn",
+      "columns": ["bb.turn.status"],
+      "aggregates": ["count()"],
+      "sort": "-count()",
+      "limit": 5,
+      "layout": [3, 9, 3, 2],
+      "labels": {
+        "count()": "Turns"
+      }
+    },
+    {
+      "title": "Recent conversations",
+      "description": "One row per request: a trace, and the conversation whose turn started it. Click the trace to open it. Titles need captureContent.",
+      "display": "table",
+      "where": "has:gen_ai.conversation.id",
+      "columns": ["trace", "gen_ai.conversation.id"],
+      "aggregates": [
+        "any(bb.thread.title)",
+        "count_if(gen_ai.operation.type,equals,agent)",
+        "count_if(gen_ai.operation.type,equals,tool)",
+        "count_if(span.status,notEquals,ok)",
+        "sum(gen_ai.usage.total_tokens)",
+        "sum(gen_ai.cost.total_tokens)",
+        "max(timestamp)"
+      ],
+      "sort": "-max(timestamp)",
+      "limit": 20,
+      "layout": [0, 11, 6, 3],
+      "fields": [
+        "any(bb.thread.title)",
+        "trace",
+        "count_if(gen_ai.operation.type,equals,agent)",
+        "count_if(gen_ai.operation.type,equals,tool)",
+        "count_if(span.status,notEquals,ok)",
+        "sum(gen_ai.usage.total_tokens)",
+        "sum(gen_ai.cost.total_tokens)",
+        "max(timestamp)",
+        "gen_ai.conversation.id"
+      ]
+    },
+    {
+      "title": "Agents: turns and where the time goes",
+      "description": "Per turn: tool calls, and the milliseconds spent on the model and on tools.",
+      "display": "table",
+      "where": "bb.agent.role:turn",
+      "columns": ["bb.provider.id"],
+      "aggregates": [
+        "count()",
+        "count_unique(gen_ai.conversation.id)",
+        "p50(span.duration)",
+        "p95(span.duration)",
+        "avg(tags[bb.turn.tool_calls,number])",
+        "avg(tags[bb.turn.model_ms,number])",
+        "avg(tags[bb.turn.tool_ms,number])",
+        "sum(tags[bb.turn.tool_errors,number])"
+      ],
+      "sort": "-count()",
+      "limit": 15,
+      "layout": [0, 14, 6, 3],
+      "labels": {
+        "count()": "Turns"
+      }
+    },
+    {
+      "title": "What starts turns",
+      "description": "user, spawn, message, system or workflow.",
+      "display": "categorical_bar",
+      "where": "bb.agent.role:turn",
+      "columns": ["bb.turn.cause"],
+      "aggregates": ["count()"],
+      "sort": "-count()",
+      "limit": 10,
+      "layout": [0, 17, 3, 2],
+      "labels": {
+        "count()": "Turns"
+      }
+    },
+    {
+      "title": "Stops and provider errors",
+      "display": "bar",
+      "where": "span.op:bb.error",
+      "columns": ["span.description"],
+      "aggregates": ["count()"],
+      "sort": "-count()",
+      "limit": 5,
+      "layout": [3, 17, 3, 2],
+      "labels": {
+        "count()": "Count"
+      }
+    },
+    {
+      "title": "Tools",
+      "description": "The equation column is the number of failed calls.",
+      "display": "table",
+      "where": "gen_ai.operation.type:tool",
+      "columns": ["gen_ai.tool.name"],
+      "aggregates": [
+        "count()",
+        "failure_rate()",
+        "equation|failure_rate() * count()",
+        "p50(span.duration)",
+        "p95(span.duration)"
+      ],
+      "sort": "-count()",
+      "limit": 20,
+      "layout": [0, 19, 6, 3],
+      "labels": {
+        "count()": "Calls"
+      }
+    },
+    {
+      "title": "Commands by category",
+      "display": "table",
+      "where": "gen_ai.operation.type:tool has:bb.command.category",
+      "columns": ["bb.command.category"],
+      "aggregates": ["count()", "failure_rate()", "p95(span.duration)"],
+      "sort": "-count()",
+      "limit": 15,
+      "layout": [0, 22, 3, 2],
+      "labels": {
+        "count()": "Runs"
+      }
+    },
+    {
+      "title": "Commands by program",
+      "display": "table",
+      "where": "gen_ai.operation.type:tool has:bb.command.program",
+      "columns": ["bb.command.program"],
+      "aggregates": ["count()", "failure_rate()", "p95(span.duration)"],
+      "sort": "-count()",
+      "limit": 15,
+      "layout": [3, 22, 3, 2],
+      "labels": {
+        "count()": "Runs"
+      }
+    },
+    {
+      "title": "Context window fullness",
+      "description": "How full the context window got by the end of a turn, in percent. Readings over 100%, as Grok sends, are left out.",
+      "display": "table",
+      "where": "bb.agent.role:turn tags[gen_ai.context.utilization,number]:<=1",
+      "columns": ["gen_ai.response.model"],
+      "aggregates": [
+        "count()",
+        "equation|p50(tags[gen_ai.context.utilization,number]) * 100",
+        "equation|p95(tags[gen_ai.context.utilization,number]) * 100"
+      ],
+      "sort": "-count()",
+      "limit": 15,
+      "layout": [0, 24, 3, 2],
+      "labels": {
+        "count()": "Turns"
+      }
+    },
+    {
+      "title": "Rate limit warnings and blocks",
+      "description": "Turns that ran into a provider limit, by window.",
+      "display": "bar",
+      "where": "bb.agent.role:turn bb.rate_limit.window_status:[warning,blocked]",
+      "columns": ["bb.rate_limit.window", "bb.rate_limit.window_status"],
+      "aggregates": ["count()"],
+      "sort": "-count()",
+      "limit": 6,
+      "layout": [3, 24, 3, 2],
+      "labels": {
+        "count()": "Turns"
+      }
+    },
+    {
+      "title": "Compactions",
+      "description": "Context compactions and how long they took.",
+      "display": "table",
+      "where": "span.op:bb.compaction",
+      "columns": ["bb.provider.id"],
+      "aggregates": ["count()", "p50(span.duration)"],
+      "sort": "-count()",
+      "limit": 10,
+      "layout": [0, 26, 3, 2],
+      "labels": {
+        "count()": "Compactions"
+      }
+    },
+    {
+      "title": "Turns without token usage",
+      "description": "Sentry cannot price these. bb.usage.reported is cost or none, or the agent sent nothing.",
+      "display": "table",
+      "where": "bb.agent.role:turn !bb.usage.reported:tokens",
+      "columns": ["bb.provider.id", "bb.usage.reported"],
+      "aggregates": ["count()"],
+      "sort": "-count()",
+      "limit": 10,
+      "layout": [3, 26, 3, 2],
+      "labels": {
+        "count()": "Turns"
+      }
+    },
+    {
+      "title": "Subagents",
+      "display": "table",
+      "where": "bb.agent.role:subagent",
+      "columns": ["gen_ai.agent.name"],
+      "aggregates": ["count()", "p50(span.duration)", "p95(span.duration)"],
+      "sort": "-count()",
+      "limit": 10,
+      "layout": [0, 28, 3, 2],
+      "labels": {
+        "count()": "Runs"
+      }
+    },
+    {
+      "title": "Workflow runs",
+      "display": "table",
+      "where": "span.op:gen_ai.invoke_workflow",
+      "columns": ["bb.workflow.name", "bb.workflow.status"],
+      "aggregates": ["count()", "p50(span.duration)"],
+      "sort": "-count()",
+      "limit": 10,
+      "layout": [3, 28, 3, 2],
+      "labels": {
+        "count()": "Runs"
+      }
+    },
+    {
+      "title": "Reasoning level",
+      "display": "categorical_bar",
+      "where": "bb.agent.role:turn",
+      "columns": ["gen_ai.request.reasoning.level"],
+      "aggregates": ["count()"],
+      "sort": "-count()",
+      "layout": [0, 30, 3, 2],
+      "labels": {
+        "count()": "Turns"
+      },
+      "limit": 10
+    },
+    {
+      "title": "Permission mode",
+      "display": "categorical_bar",
+      "where": "bb.agent.role:turn",
+      "columns": ["bb.permission_mode"],
+      "aggregates": ["count()"],
+      "sort": "-count()",
+      "layout": [3, 30, 3, 2],
+      "labels": {
+        "count()": "Turns"
+      },
+      "limit": 10
+    },
+    {
+      "title": "Projects",
+      "description": "bb project ids. Match them with bb project list.",
+      "display": "table",
+      "where": "gen_ai.operation.type:ai_client",
+      "columns": ["bb.project.id"],
+      "aggregates": [
+        "count_unique(gen_ai.conversation.id)",
+        "sum(gen_ai.usage.total_tokens)",
+        "sum(gen_ai.cost.total_tokens)"
+      ],
+      "sort": "-sum(gen_ai.cost.total_tokens)",
+      "limit": 20,
+      "layout": [0, 32, 6, 2]
+    }
+  ]
+}

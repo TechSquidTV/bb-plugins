@@ -114,6 +114,22 @@ and waiting on you), rate limit status, how full the context window got, and
 the program each command ran. [What each span carries](docs/attributes.md)
 lists every attribute, with example queries.
 
+### A dashboard for all of it
+
+The plugin ships a [`sentry-dashboard`](skills/sentry-dashboard/SKILL.md)
+skill that creates a "bb Agents" dashboard in your Sentry organization. It
+covers cost, tokens, conversations, turns, tools and command failures,
+context fullness, rate limits, compactions, subagents, workflow runs and
+projects. Ask an agent for it, or run the script yourself with the
+[Sentry CLI](https://cli.sentry.dev) logged in:
+
+```bash
+skills/sentry-dashboard/create-dashboard.sh <org>/<project>
+```
+
+Running it again updates the dashboard with the same title, which replaces
+any widgets you changed in Sentry.
+
 ## What is sent
 
 With `captureContent` off (the default), spans carry names, times, statuses,
