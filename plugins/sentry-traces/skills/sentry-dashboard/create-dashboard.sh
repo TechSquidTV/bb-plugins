@@ -41,8 +41,8 @@ project_id="$(sentry api "projects/$org/$project/" 2>/dev/null | jq -r '.id // e
 [ -n "$project_id" ] || { echo "Could not read project $org/$project. Check the slugs and 'sentry auth status'." >&2; exit 1; }
 
 # Expands each compact widget of dashboard.json into the shape the dashboards
-# API takes. A table or grouped chart lists its group columns before its
-# aggregates in fields. labels name the columns: the top-level map for every
+# API takes. A table shows its group columns, then its aggregates, unless the
+# widget lists fields in its own order. labels name the columns: the top-level map for every
 # widget, a widget's own labels over it.
 body="$(jq --arg title "$title" --argjson project "$project_id" '.labels as $labels | {
   title: $title,
@@ -60,8 +60,8 @@ body="$(jq --arg title "$title" --argjson project "$project_id" '.labels as $lab
       conditions: .where,
       columns: (.columns // []),
       aggregates: .aggregates,
-      fields: ((.columns // []) + .aggregates),
-      fieldAliases: [(.columns // []) + .aggregates | .[] | $names[.] // ""],
+      fields: (.fields // ((.columns // []) + .aggregates)),
+      fieldAliases: [(.fields // ((.columns // []) + .aggregates)) | .[] | $names[.] // ""],
       orderby: (.sort // "")
     }],
     layout: {x: .layout[0], y: .layout[1], w: .layout[2], h: .layout[3], minH: 1}

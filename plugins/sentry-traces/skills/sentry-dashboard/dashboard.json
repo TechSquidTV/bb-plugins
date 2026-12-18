@@ -11,7 +11,6 @@
     "span.description": "Reason",
     "bb.rate_limit.window": "Window",
     "bb.rate_limit.window_status": "Status",
-    "bb.usage.reported": "Usage reported",
     "gen_ai.agent.name": "Subagent",
     "bb.workflow.name": "Workflow",
     "bb.workflow.status": "Status",
@@ -30,18 +29,20 @@
     "equation|failure_rate() * count()": "Failures",
     "p50(span.duration)": "p50 duration",
     "p95(span.duration)": "p95 duration",
-    "avg(tags[bb.turn.tool_calls,number])": "Tool calls per turn",
     "avg(tags[bb.turn.model_ms,number])": "Model time per turn (ms)",
     "avg(tags[bb.turn.tool_ms,number])": "Tool time per turn (ms)",
-    "sum(tags[bb.turn.tool_errors,number])": "Tool errors",
-    "p50(tags[gen_ai.context.utilization,number])": "p50 fullness",
-    "p95(tags[gen_ai.context.utilization,number])": "p95 fullness",
     "gen_ai.conversation.id": "Conversation",
     "any(bb.thread.title)": "Title",
     "count_if(gen_ai.operation.type,equals,agent)": "Agent runs",
     "count_if(gen_ai.operation.type,equals,tool)": "Tool calls",
     "count_if(span.status,notEquals,ok)": "Errors",
-    "max(timestamp)": "Last active"
+    "max(timestamp)": "Last active (Unix time)",
+    "trace": "Trace",
+    "equation|p50(tags[gen_ai.context.utilization,number]) * 100": "p50 fullness (%)",
+    "equation|p95(tags[gen_ai.context.utilization,number]) * 100": "p95 fullness (%)",
+    "avg(tags[bb.turn.tool_calls,number])": "Tool calls per turn",
+    "bb.usage.reported": "Usage reported",
+    "sum(tags[bb.turn.tool_errors,number])": "Tool errors"
   },
   "widgets": [
     {
@@ -132,15 +133,14 @@
       "layout": [0, 4, 6, 3]
     },
     {
-      "title": "Tokens over time",
-      "display": "line",
+      "title": "Tokens by model",
+      "display": "area",
       "where": "gen_ai.operation.type:ai_client",
-      "aggregates": [
-        "sum(gen_ai.usage.input_tokens)",
-        "sum(gen_ai.usage.input_tokens.cached)",
-        "sum(gen_ai.usage.output_tokens)"
-      ],
-      "layout": [0, 7, 3, 2]
+      "aggregates": ["sum(gen_ai.usage.total_tokens)"],
+      "layout": [0, 7, 3, 2],
+      "columns": ["gen_ai.response.model"],
+      "sort": "-sum(gen_ai.usage.total_tokens)",
+      "limit": 8
     },
     {
       "title": "Spend by agent",
@@ -181,10 +181,10 @@
     },
     {
       "title": "Recent conversations",
-      "description": "One row per bb thread, most recently active first. Titles need captureContent.",
+      "description": "One row per request: a trace, and the conversation whose turn started it. Click the trace to open it. Titles need captureContent.",
       "display": "table",
       "where": "has:gen_ai.conversation.id",
-      "columns": ["gen_ai.conversation.id"],
+      "columns": ["trace", "gen_ai.conversation.id"],
       "aggregates": [
         "any(bb.thread.title)",
         "count_if(gen_ai.operation.type,equals,agent)",
@@ -196,7 +196,18 @@
       ],
       "sort": "-max(timestamp)",
       "limit": 20,
-      "layout": [0, 11, 6, 3]
+      "layout": [0, 11, 6, 3],
+      "fields": [
+        "any(bb.thread.title)",
+        "trace",
+        "count_if(gen_ai.operation.type,equals,agent)",
+        "count_if(gen_ai.operation.type,equals,tool)",
+        "count_if(span.status,notEquals,ok)",
+        "sum(gen_ai.usage.total_tokens)",
+        "sum(gen_ai.cost.total_tokens)",
+        "max(timestamp)",
+        "gen_ai.conversation.id"
+      ]
     },
     {
       "title": "Agents: turns and where the time goes",
@@ -224,7 +235,7 @@
     {
       "title": "What starts turns",
       "description": "user, spawn, message, system or workflow.",
-      "display": "table",
+      "display": "categorical_bar",
       "where": "bb.agent.role:turn",
       "columns": ["bb.turn.cause"],
       "aggregates": ["count()"],
@@ -237,12 +248,12 @@
     },
     {
       "title": "Stops and provider errors",
-      "display": "table",
+      "display": "bar",
       "where": "span.op:bb.error",
       "columns": ["span.description"],
       "aggregates": ["count()"],
       "sort": "-count()",
-      "limit": 10,
+      "limit": 5,
       "layout": [3, 17, 3, 2],
       "labels": {
         "count()": "Count"
@@ -296,14 +307,14 @@
     },
     {
       "title": "Context window fullness",
-      "description": "How full the context window got by the end of a turn (1 is full).",
+      "description": "How full the context window got by the end of a turn, in percent. Readings over 100%, as Grok sends, are left out.",
       "display": "table",
-      "where": "bb.agent.role:turn has:tags[gen_ai.context.utilization,number]",
+      "where": "bb.agent.role:turn tags[gen_ai.context.utilization,number]:<=1",
       "columns": ["gen_ai.response.model"],
       "aggregates": [
         "count()",
-        "p50(tags[gen_ai.context.utilization,number])",
-        "p95(tags[gen_ai.context.utilization,number])"
+        "equation|p50(tags[gen_ai.context.utilization,number]) * 100",
+        "equation|p95(tags[gen_ai.context.utilization,number]) * 100"
       ],
       "sort": "-count()",
       "limit": 15,

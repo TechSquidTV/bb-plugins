@@ -53,6 +53,7 @@ Edit `dashboard.json` and run the script again. Each widget has:
 | `aggregates` | Functions such as `count()`, `sum(gen_ai.cost.total_tokens)`, `failure_rate()`, or `equation\|<expression>`. |
 | `sort`, `limit` | Order, such as `-count()`, and number of groups. A table shows at most 20 rows. |
 | `layout` | `[x, y, width, height]` on Sentry's 6-column grid. |
+| `fields` | The table's columns in display order: every column and aggregate, in any order. Optional; by default the group columns come first. |
 | `labels` | Column names for this widget, over the top-level `labels`. Optional. |
 
 The top-level `labels` map names columns and functions the same way in every
@@ -71,6 +72,8 @@ Sentry's rules for the body:
 - Cost and tokens are on `chat` spans (`gen_ai.operation.type:ai_client`),
   not on the turn's `invoke_agent` span. Turn totals (`bb.turn.*`) are on
   turn spans (`bb.agent.role:turn`).
+- A table can only sort on a column it shows. Time aggregates such as
+  `max(timestamp)` show as Unix seconds, not dates.
 - `sentry dashboard widget add` takes neither equations nor
   `failure_rate()`. The script posts the whole dashboard through
   `sentry api` instead.
