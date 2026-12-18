@@ -1,0 +1,38 @@
+@import "bb-plugins-ui/ui.css";
+
+.st-dashboard {
+  display: grid;
+  gap: 12px;
+}
+
+.st-muted {
+  margin: 0;
+  color: var(--bbui-muted);
+}
+
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.st-tip {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+  padding: 14px 16px;
+  border: 1px solid var(--bbui-border);
+  border-radius: 10px;
+  background: var(--bbui-background);
+  color: var(--bbui-foreground);
+  box-shadow: var(--bbui-shadow);
+}
+
+.st-tip-title {
+  margin: 0;
+  font-weight: 600;
+}

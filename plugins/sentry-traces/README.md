@@ -120,8 +120,12 @@ The plugin ships a [`sentry-dashboard`](skills/sentry-dashboard/SKILL.md)
 skill that creates a "bb Agents" dashboard in your Sentry organization. It
 covers cost, tokens, conversations, turns, tools and command failures,
 context fullness, rate limits, compactions, subagents, workflow runs and
-projects. Ask an agent for it, or run the script yourself with the
-[Sentry CLI](https://cli.sentry.dev) logged in:
+projects. To start it from bb, click **Create dashboard via chat** under
+**Sentry dashboard** in the plugin's settings, or run **Sentry Traces: Create
+dashboard** from the command palette. Either opens a new thread with the
+request filled in, for you to read and send. Once your first traces reach
+Sentry, bb also offers it once in a card in the corner. You can also run the
+script yourself with the [Sentry CLI](https://cli.sentry.dev) logged in:
 
 ```bash
 skills/sentry-dashboard/create-dashboard.sh <org>/<project>

@@ -9,6 +9,7 @@
  */
 import type { BbPluginApi } from "@get-bb/plugin-sdk";
 import { CLI_NAME, registerCli } from "./cli";
+import { registerDashboardRpc } from "./dashboard-rpc";
 import { Exporter } from "./export/exporter";
 import { sends } from "./export/settings";
 import { type ExportSettings } from "./export/types";
@@ -84,6 +85,9 @@ export function createPlugin(options: PluginOptions = {}) {
         return { sending: sends(values), captureContent: values.captureContent };
       },
     });
+
+    // The tip card in bb's UI offers the Sentry dashboard once traces arrive.
+    registerDashboardRpc(bb, { turnsSent: async () => (await exporter.stats()).turnsSent });
 
     settings.onChange((next, previous) => {
       if (next["dsn"] !== previous["dsn"]) checkDsn(typeof next["dsn"] === "string" ? next["dsn"] : undefined);
