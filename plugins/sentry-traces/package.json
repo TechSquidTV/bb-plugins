@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-sentry-traces",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Unofficial bb plugin that sends agent traces to Sentry Agent Monitoring over OTLP.",
   "keywords": [
     "agent-monitoring",
