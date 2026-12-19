@@ -3,7 +3,7 @@
  * turns, and works out where the next export can resume.
  */
 import type { BbPluginApi } from "@get-bb/plugin-sdk";
-import { threadGone, toThreadInfo } from "../thread";
+import { type ThreadInfo, threadGone, toThreadInfo } from "../thread";
 import { errorMessage } from "../core/text";
 import { TraceBuilder } from "../core/trace/builder";
 import { programTable } from "../core/trace/programs";
@@ -30,6 +30,19 @@ export async function readThreadInfo(ctx: ExportContext, threadId: string) {
   } catch (cause) {
     if (threadGone(cause)) return null;
     throw cause;
+  }
+}
+
+/**
+ * The name of the thread's bb project, which its user wrote: read only for
+ * content capture. Null when the thread has no project or bb cannot say now.
+ */
+export async function readProjectName(ctx: ExportContext, thread: ThreadInfo, captureContent: boolean) {
+  if (!captureContent || thread.projectId === null) return null;
+  try {
+    return (await ctx.bb.sdk.projects.get({ projectId: thread.projectId })).name || null;
+  } catch {
+    return null;
   }
 }
 

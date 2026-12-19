@@ -445,6 +445,31 @@ describe("provider attributes", () => {
   });
 });
 
+describe("the project name", () => {
+  const history = new History();
+  history.turn();
+  const turn = oneTurn(history, true);
+  const spans = (captureContent: boolean) =>
+    turnSpans(turn, {
+      thread: THREAD,
+      projectName: `${SECRETS.project} ghp_abcdefghijklmnopqrstuvwxyz0123`,
+      captureContent,
+      now: turn.start + 60_000,
+      trace: null,
+      usage: new Map(),
+    });
+
+  it("is not sent with content off", () => {
+    expect(wire(spans(false))).not.toContain(SECRETS.project);
+  });
+
+  it("is sent scrubbed on every span with content capture", () => {
+    for (const span of spans(true)) {
+      expect(attr(span, "bb.project.name")).toBe(`${SECRETS.project} [redacted]`);
+    }
+  });
+});
+
 describe("error text without content capture", () => {
   const failing = (content: boolean) => {
     const history = new History();

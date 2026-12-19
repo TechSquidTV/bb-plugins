@@ -61,6 +61,8 @@ export interface TurnUsage {
 
 export interface TurnSpanOptions {
   thread: ThreadInfo;
+  /** The name of the thread's project. Sent only with content capture. */
+  projectName?: string | null;
   captureContent: boolean;
   now: number;
   /** The provider trace the turn belongs to, if any. */
@@ -330,6 +332,7 @@ export function turnSpans(turn: Turn, options: TurnSpanOptions): OtlpSpan[] {
     // summed with its children's: bb.thread.id:X OR bb.thread.parent_id:X.
     "bb.thread.parent_id": plainId(thread.parentThreadId),
     "bb.project.id": plainId(thread.projectId),
+    "bb.project.name": captureContent && options.projectName ? scrub(options.projectName, 200) : undefined,
     "bb.provider.id": identifier(thread.providerId),
     "bb.turn.id": turn.id,
     "bb.turn.index": turn.index,

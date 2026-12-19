@@ -111,6 +111,9 @@ export async function setup(options: Setup = {}) {
           return options.workflows?.metadata[threadId] ?? {};
         },
       },
+      projects: {
+        get: async ({ projectId }: { projectId: string }) => ({ id: projectId, name: SECRETS.project }),
+      },
       plugins: { callRpc: rpc },
       providers: {
         models: vi.fn(async (args: Record<string, unknown> = {}) => {
