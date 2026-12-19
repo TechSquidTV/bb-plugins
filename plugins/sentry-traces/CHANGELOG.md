@@ -1,5 +1,15 @@
 # bb-plugin-sentry-traces
 
+## 0.3.0
+
+### Minor Changes
+
+- d307e2b: Send the bb project's name as `bb.project.name`, scrubbed and only with content capture on, like the thread title. The bb Agents dashboard gets a project name dropdown beside the project id dropdown, and its Projects table shows names and ids. Run the `sentry-dashboard` skill again to update an existing dashboard; that replaces its widgets and any edits made in Sentry's UI.
+
+### Patch Changes
+
+- c834ae4: The bb Agents dashboard has a **bb.project.id** dropdown in its filter bar, to show one bb project's agents. Run the `sentry-dashboard` skill again to add it to an existing dashboard; that replaces the dashboard's widgets and any edits made in Sentry's UI.
+
 ## 0.2.0
 
 ### Minor Changes
