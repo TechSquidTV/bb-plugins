@@ -55,8 +55,8 @@ With `captureContent` off (the default), a span carries only:
   kind, window key and time to reset when each reads as an id
 
 It does not carry prompts, replies, the model's thinking, command lines, tool
-arguments, tool outputs, file paths, error text, the thread title, or the
-task a subagent was given. Without the first prompt, Sentry lists each
+arguments, tool outputs, file paths, error text, the thread title, the
+project name, or the task a subagent was given. Without the first prompt, Sentry lists each
 conversation as untitled.
 
 The `organization` setting is never sent. It only builds the links that
@@ -130,7 +130,7 @@ be told from a deployment or model name. See
 
 With `captureContent` on, spans also carry accepted prompts and replies
 (`gen_ai.input.messages`, `gen_ai.output.messages`), each call's arguments
-and result, error text, and the thread title. The plugin also scrubs display
+and result, error text, the thread title and the project name. The plugin also scrubs display
 names and ids from agent claims and keeps them to one short line.
 
 Provider strings in `attributes` are scrubbed and capped when stored and

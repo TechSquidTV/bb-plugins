@@ -1,6 +1,6 @@
 {
   "title": "bb Agents",
-  "filters": ["bb.project.id"],
+  "filters": ["bb.project.name", "bb.project.id"],
   "labels": {
     "gen_ai.response.model": "Model",
     "bb.provider.id": "Agent",
@@ -17,7 +17,8 @@
     "bb.workflow.status": "Status",
     "gen_ai.request.reasoning.level": "Reasoning level",
     "bb.permission_mode": "Permission mode",
-    "bb.project.id": "Project",
+    "bb.project.name": "Project",
+    "bb.project.id": "Project id",
     "count_unique(gen_ai.conversation.id)": "Conversations",
     "sum(gen_ai.cost.total_tokens)": "Cost (USD)",
     "sum(gen_ai.usage.total_tokens)": "Tokens",
@@ -420,10 +421,10 @@
     },
     {
       "title": "Projects",
-      "description": "bb project ids. Match them with bb project list.",
+      "description": "bb projects. Names need content capture; without it, match the ids with bb project list.",
       "display": "table",
       "where": "gen_ai.operation.type:ai_client",
-      "columns": ["bb.project.id"],
+      "columns": ["bb.project.name", "bb.project.id"],
       "aggregates": [
         "count_unique(gen_ai.conversation.id)",
         "sum(gen_ai.usage.total_tokens)",

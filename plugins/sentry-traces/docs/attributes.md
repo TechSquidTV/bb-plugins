@@ -45,6 +45,7 @@ calls by any of these without joining spans.
 | --- | --- |
 | `gen_ai.conversation.id`, `bb.thread.id` | The thread. Sentry groups a thread's turns into one conversation. |
 | `bb.thread.title` | The scrubbed thread title. Only with content capture. |
+| `bb.project.name` | The scrubbed name of the thread's bb project. Only with content capture. |
 | `bb.thread.parent_id` | The thread that is this one's parent, when it has one, such as the thread that spawned it. Also sent when the parent's project is not sent. |
 | `bb.project.id`, `bb.provider.id` | The bb project, and the agent provider, such as `claude-code`. |
 | `bb.turn.id`, `bb.turn.index` | The turn and its position among the thread's top-level turns. Subagent turns share their parent turn's index. |

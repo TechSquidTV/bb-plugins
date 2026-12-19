@@ -767,6 +767,7 @@ describe("content capture", () => {
       { role: "assistant", parts: [{ type: "text", content: SECRETS.reply }] },
     ]);
     expect(attr(agent, "bb.thread.title")).toBe(SECRETS.title);
+    expect(attr(agent, "bb.project.name")).toBe(SECRETS.project);
     const tool = spans().find((span) => span.name === "execute_tool shell")!;
     expect(attr(tool, "gen_ai.tool.call.arguments")).toBe("deploy-acme-prod.sh --token [redacted]");
     expect(attr(tool, "gen_ai.tool.call.result")).toBe(SECRETS.output);

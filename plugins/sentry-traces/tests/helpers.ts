@@ -64,6 +64,7 @@ export const SECRETS = {
   toolResult: "RESULT-TEXT-newt",
   label: "LABEL-TEXT-quail",
   title: "TITLE-TEXT-marmot",
+  project: "PROJECT-TEXT-wombat",
   toolError: "TOOLERR-TEXT-gecko",
   branch: "BRANCH-TEXT-osprey",
   workflowLabel: "WFLABEL TEXT puffin",

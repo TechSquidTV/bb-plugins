@@ -63,8 +63,10 @@ no label shows its query, such as `sum(gen_ai.usage.total_tokens)`. Give
 runs.
 
 The top-level `filters` lists span attributes that get a dropdown in the
-dashboard's filter bar, such as `bb.project.id` to show one bb project. The
-dropdown starts empty, so the dashboard shows every project.
+dashboard's filter bar: `bb.project.name` and `bb.project.id`, to show one bb
+project. Each dropdown starts empty, so the dashboard shows every project. The
+plugin sends project names only with content capture on; without it, filter by
+`bb.project.id` and match the ids with `bb project list`.
 
 Sentry's rules for the body:
 

@@ -31,7 +31,7 @@ import {
 import { turnLinks, workflowRequest } from "./links";
 import { placeNow, placeThread, type PlacedWorkflow } from "./location";
 import { modelPolicy, sayingAgain } from "./models";
-import { awaitLateContext, fold, readsOn, resumePoint, turnTotals } from "./read";
+import { awaitLateContext, fold, readProjectName, readsOn, resumePoint, turnTotals } from "./read";
 import { clearRetry, scheduleCheck, scheduleRetry, throttled } from "./retries";
 import { noteTrace, prepareWorkflow } from "./runs";
 import { excludes, resourceOf, stillSending, targetOf } from "./settings";
@@ -150,9 +150,11 @@ export async function previewThread(
   const withheld = [...new Set(modelStrings(picked, trace))].filter(
     (model): model is string => checkModel(model, models) === "withheld",
   );
+  const projectName = await readProjectName(ctx, thread, options.captureContent);
   const spans = picked.flatMap((turn) =>
     turnSpans(turn, {
       thread,
+      projectName,
       trace: contextForTurn(turn, trace),
       workflow,
       captureContent: options.captureContent,
@@ -386,6 +388,7 @@ async function settleIdle(
 /** What one export sends. */
 interface Plan {
   thread: ThreadInfo;
+  projectName: string | null;
   captureContent: boolean;
   target: SentryTarget;
   resource: ResourceInfo;
@@ -466,6 +469,7 @@ async function sendTurns(
     try {
       all = turnSpans(turn, {
         thread,
+        projectName: plan.projectName,
         trace: contextForTurn(turn, trace),
         workflow,
         captureContent: plan.captureContent,
@@ -746,6 +750,7 @@ export async function exportThread(ctx: ExportContext, thread: ThreadInfo): Prom
     ctx,
     {
       thread,
+      projectName: await readProjectName(ctx, thread, settings.captureContent),
       captureContent: settings.captureContent,
       target: resolved.target,
       resource: resourceOf(settings, await ctx.host.get()),
