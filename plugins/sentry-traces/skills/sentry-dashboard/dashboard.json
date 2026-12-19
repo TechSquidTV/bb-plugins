@@ -1,5 +1,6 @@
 {
   "title": "bb Agents",
+  "filters": ["bb.project.id"],
   "labels": {
     "gen_ai.response.model": "Model",
     "bb.provider.id": "Agent",

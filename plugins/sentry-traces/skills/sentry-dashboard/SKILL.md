@@ -62,6 +62,10 @@ no label shows its query, such as `sum(gen_ai.usage.total_tokens)`. Give
 `count()` a label per widget, since what it counts differs: turns, calls or
 runs.
 
+The top-level `filters` lists span attributes that get a dropdown in the
+dashboard's filter bar, such as `bb.project.id` to show one bb project. The
+dropdown starts empty, so the dashboard shows every project.
+
 Sentry's rules for the body:
 
 - A dashboard holds at most 29 widgets.

@@ -43,11 +43,13 @@ project_id="$(sentry api "projects/$org/$project/" 2>/dev/null | jq -r '.id // e
 # Expands each compact widget of dashboard.json into the shape the dashboards
 # API takes. A table shows its group columns, then its aggregates, unless the
 # widget lists fields in its own order. labels name the columns: the top-level map for every
-# widget, a widget's own labels over it.
+# widget, a widget's own labels over it. filters become the dropdowns in the
+# dashboard's filter bar.
 body="$(jq --arg title "$title" --argjson project "$project_id" '.labels as $labels | {
   title: $title,
   projects: [$project],
   period: "14d",
+  filters: {globalFilter: [.filters[] | {dataset: "spans", tag: {key: ., name: ., kind: "tag"}, value: ""}]},
   widgets: [.widgets[] | ($labels + (.labels // {})) as $names | {
     title,
     description: (.description // null),
