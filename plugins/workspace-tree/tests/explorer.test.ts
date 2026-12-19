@@ -1,10 +1,10 @@
 import { fileGlyph } from "../src/ui/icons/glyph";
 import { layout, windowRows } from "../src/ui/viewport";
-import { emptyResult } from "../src/shared/workspace";
+import { emptyResult, watchKey } from "../src/shared/workspace";
 import { restore, initial, keyFor, filePath, reveal } from "../src/ui/state";
 import { test } from "vite-plus/test";
 import assert from "node:assert/strict";
-import { actionSelection, clipboardPaths, flatten, reconcile, select, treeSnapshot } from "../src/ui/tree";
+import { actionSelection, clipboardPaths, flatten, hostPath, reconcile, select, treeSnapshot } from "../src/ui/tree";
 
 test("a read shares rows with selection until expansion or inline editing changes the layout", () => {
   const data = emptyResult();
@@ -83,8 +83,9 @@ test("panel reveals native and Monaco tabs only in the owning checkout", () => {
   assert.equal(filePath(detail, "other"), undefined);
   assert.equal(filePath(detail, "worktree"), "src/a.ts");
   assert.equal(filePath({ kind: "file", path: "foo" }), "foo");
-  assert.notEqual(keyFor("t", "worktree"), keyFor("t", "other"));
-  assert.notEqual(keyFor("t", "worktree"), keyFor("t2", "worktree"));
+  const thread = (threadId: string, environmentId: string) => ({ kind: "thread", threadId, environmentId }) as const;
+  assert.notEqual(keyFor(thread("t", "worktree")), keyFor(thread("t", "other")));
+  assert.notEqual(keyFor(thread("t", "worktree")), keyFor(thread("t2", "worktree")));
   const previous = initial();
   const next = reveal(previous, "src/lib/a.ts");
   assert.deepEqual([...next.expanded], ["src/lib", "src"]);
@@ -139,4 +140,15 @@ test("copy paths uses host separators with no local resolution", () => {
     "C:\\work\\src\\a b\nC:\\work\\src\\c",
   );
   assert.equal(clipboardPaths({ root: "/remote", separator: "/" }, paths, false), paths.join("\n"));
+  assert.equal(hostPath({ root: "/remote", separator: "/" }, "src/c"), "/remote/src/c");
+});
+
+test("threads and projects keep separate views and watches, and threads share a checkout's watch", () => {
+  const thread = { kind: "thread", threadId: "t", environmentId: "e" } as const;
+  const project = { kind: "project", projectId: "e" } as const;
+  // Views saved before projects existed keep their keys.
+  assert.equal(keyFor(thread), JSON.stringify(["t", "e"]));
+  assert.notEqual(keyFor(project), keyFor(thread));
+  assert.notEqual(watchKey(project), watchKey(thread));
+  assert.equal(watchKey({ ...thread, threadId: "t2" }), watchKey(thread));
 });

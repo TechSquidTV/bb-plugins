@@ -125,7 +125,7 @@ test("delete accepts workspace files and rejects root, traversal and Git metadat
   const accepts = (path: string) =>
     contract.run.input.safeParse({
       root: "/checkout",
-      environmentId: "worktree",
+      key: "environment:worktree",
       operation: { kind: "delete", sources: [path] },
     }).success;
   assert.equal(accepts("src/index.ts"), true);
@@ -265,7 +265,7 @@ test("watch pool deduplicates subscriptions, publishes scoped signals and dispos
       };
     },
     async experimental_emitSignal(_, payload) {
-      events.push(payload.environmentId);
+      events.push(payload.key);
     },
   };
   assert.deepEqual(await Promise.all([pool.ensure("/a", "first", ctx), pool.ensure("/a", "first", ctx)]), [true, true]);
