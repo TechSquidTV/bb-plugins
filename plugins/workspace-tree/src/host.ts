@@ -7,8 +7,8 @@ export default experimental_defineHostEntry({
   contract,
   experimental_signals: signals,
   handlers: {
-    async run({ root, environmentId, operation }, ctx) {
-      const watching = operation.kind === "read" && (await watches.ensure(root, environmentId, ctx));
+    async run({ root, key, operation }, ctx) {
+      const watching = operation.kind === "read" && (await watches.ensure(root, key, ctx));
       return { ...(await run(root, operation)), watching };
     },
   },

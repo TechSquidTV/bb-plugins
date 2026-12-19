@@ -1,4 +1,4 @@
-Open **+ → Explorer** in the right panel of a thread to browse its checkout. Select a file to open it with your configured BB viewer. When you switch threads, Explorer remembers where you were in each tree.
+Open **+ → Explorer** in the right panel of a thread to browse its checkout. On the New thread screen, choose **Explorer** under **Actions** in the right panel to browse the selected project's folder before you start. Select a file to open it with your configured BB viewer. When you switch threads, Explorer remembers where you were in each tree.
 
 ## Working with files
 
@@ -9,4 +9,4 @@ Open **+ → Explorer** in the right panel of a thread to browse its checkout. S
 
 ## Requirements
 
-Use BB 0.52 or later with a thread attached to a checkout. Git decorations require Git on the checkout host. Trash uses the macOS trash utility or Finder, Windows PowerShell with Recycle Bin support, or gio on Linux. Permanent deletion is a separate action and cannot be undone. No external service or account is required.
+Use BB 0.52 or later with a thread attached to a checkout, or a project with a folder on the New thread screen. Git decorations require Git on the checkout host. Trash uses the macOS trash utility or Finder, Windows PowerShell with Recycle Bin support, or gio on Linux. Permanent deletion is a separate action and cannot be undone. No external service or account is required.

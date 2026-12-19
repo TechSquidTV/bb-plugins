@@ -35,35 +35,35 @@ export class WatchPool {
     private readonly paths = watchPaths,
     private readonly ttl = 90000,
   ) {}
-  private async close(key: string, watch: Watch) {
-    if (this.active.get(key) !== watch) return;
-    this.active.delete(key);
+  private async close(id: string, watch: Watch) {
+    if (this.active.get(id) !== watch) return;
+    this.active.delete(id);
     clearTimeout(watch.timer);
     await Promise.allSettled(watch.subscriptions.map((s) => s.dispose()));
   }
   async dispose() {
-    await Promise.all([...this.active].map(([key, w]) => this.close(key, w)));
+    await Promise.all([...this.active].map(([id, w]) => this.close(id, w)));
   }
   // Multiple panels share one native watcher. Reads renew its lifetime, so even
   // crashed clients and lost disconnect events cannot leave it running forever.
-  ensure(root: string, environmentId: string, ctx: Context) {
-    const key = JSON.stringify([environmentId, root]);
-    const current = this.active.get(key);
+  ensure(root: string, key: string, ctx: Context) {
+    const id = JSON.stringify([key, root]);
+    const current = this.active.get(id);
     const watch: Watch = current ?? {
       subscriptions: [],
       ready: Promise.resolve(false),
     };
     if (!current) {
-      this.active.set(key, watch);
+      this.active.set(id, watch);
       watch.ready = (async () => {
         try {
           for (const rootPath of await this.paths(root)) {
             const sub = await ctx.experimental_watch({ rootPath, debounceMs: 120, maxWaitMs: 650 }, async (event) => {
-              if (this.active.get(key) !== watch) return;
-              if (event.kind === "watch-error") void this.close(key, watch);
-              await ctx.experimental_emitSignal("changed", { environmentId });
+              if (this.active.get(id) !== watch) return;
+              if (event.kind === "watch-error") void this.close(id, watch);
+              await ctx.experimental_emitSignal("changed", { key });
             });
-            if (this.active.get(key) !== watch) {
+            if (this.active.get(id) !== watch) {
               await sub.dispose();
               return false;
             }
@@ -71,13 +71,13 @@ export class WatchPool {
           }
           return true;
         } catch {
-          await this.close(key, watch);
+          await this.close(id, watch);
           return false;
         }
       })();
     }
     clearTimeout(watch.timer);
-    watch.timer = setTimeout(() => void this.close(key, watch), this.ttl);
+    watch.timer = setTimeout(() => void this.close(id, watch), this.ttl);
     return watch.ready;
   }
 }

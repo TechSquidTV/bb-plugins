@@ -8,13 +8,14 @@ import {
   experimental_usePluginId as usePluginId,
   experimental_copyToClipboard as copyText,
   experimental_Icon as Icon,
+  type ExperimentalLiveFileTarget,
 } from "@get-bb/plugin-sdk/app";
 import * as Menu from "@radix-ui/react-context-menu";
 import { useWorkspace } from "./use-workspace";
-import type { Operation } from "../shared/contract";
+import type { Operation, Scope } from "../shared/contract";
 import { errorMessage } from "../shared/workspace";
 import { ancestors, inside, join, nameOf, parent, roots, validPath } from "../shared/paths";
-import { actionSelection, clipboardPaths, remap, select, type Row } from "./tree";
+import { actionSelection, clipboardPaths, hostPath, remap, select, type Row } from "./tree";
 import { reveal, themes, type Theme, store, stored, type View, type Clip } from "./state";
 import { Button, Confirm, Failure } from "bb-plugins-ui";
 import "./style.css";
@@ -39,19 +40,14 @@ const labels: Record<string, string> = {
 /** A change that needs confirmation before it runs. */
 type Question = { title: string; detail: string; label: string; danger: boolean; accept: () => void };
 
-export function Explorer({ threadId, environmentId, id }: { threadId: string; environmentId: string; id: string }) {
+export function Explorer({ scope, id }: { scope: Scope; id: string }) {
   const nav = useBbNavigate();
   const { view, set, top, setTop, scroll } = useExplorerView(id);
   const themeKey = usePluginId() + ":theme";
   const [theme, setTheme] = useState<Theme>(() => themes.find((t) => t === stored(themeKey)) ?? "Seti");
   const [height, setHeight] = useState(480);
 
-  const { data, rowsFor, loading, readError, retry, call, busy, revision } = useWorkspace(
-    threadId,
-    environmentId,
-    view.expanded,
-    set,
-  );
+  const { data, rowsFor, loading, readError, retry, call, busy, revision } = useWorkspace(scope, view.expanded, set);
   const [edit, editing] = useState<Edit>();
   const [error, report] = useState("");
 
@@ -117,13 +113,11 @@ export function Explorer({ threadId, environmentId, id }: { threadId: string; en
   }, [edit]);
   function open(path: string) {
     patch({ active: path });
-    if (
-      !nav.experimental_openFilePreview({
-        target: { kind: "workspace", environmentId, path },
-        location: null,
-      })
-    )
-      report("BB could not open " + path);
+    const target: ExperimentalLiveFileTarget =
+      scope.kind === "thread"
+        ? { kind: "workspace", environmentId: scope.environmentId, path }
+        : { kind: "host", hostId: data.hostId, path: hostPath(data, path) };
+    if (!nav.experimental_openFilePreview({ target, location: null })) report("BB could not open " + path);
   }
   function choose(path: string, shift = false, multiple = false) {
     patch(select(rows, view, path, shift, multiple));

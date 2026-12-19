@@ -28,7 +28,7 @@ export function flatten(entries: Entry[], expanded: Set<string>, editingParent?:
 }
 // A read reconciles selection and renders the same rows. Reuse that traversal
 // unless the user has since expanded a folder or needs an uncompressed editor.
-export function treeSnapshot(data: Result, expanded: Set<string>) {
+export function treeSnapshot<T extends Result>(data: T, expanded: Set<string>) {
   const rows = flatten(data.entries, expanded, undefined, data.compact);
   function rowsFor(current: Set<string>, editingParent?: string) {
     return current === expanded && !editingParent ? rows : flatten(data.entries, current, editingParent, data.compact);
@@ -89,11 +89,11 @@ export function reconcile<T extends Selection>(state: T, rows: Row[]): T {
   const focus = selected[0] ?? ancestors(state.focus).find((p) => visible.has(p)) ?? rows[0]?.path ?? "";
   return { ...state, focus, anchor: focus, selected };
 }
-export function clipboardPaths(
-  { root, separator }: Pick<Result, "root" | "separator">,
-  paths: string[],
-  absolute: boolean,
-) {
-  const prefix = absolute ? (root.endsWith(separator) ? root : root + separator) : "";
-  return paths.map((path) => prefix + path.replaceAll("/", separator)).join("\n");
+type Folder = Pick<Result, "root" | "separator">;
+/** The absolute path on the checkout's machine, in its separators. */
+export function hostPath({ root, separator }: Folder, path: string) {
+  return (root.endsWith(separator) ? root : root + separator) + path.replaceAll("/", separator);
+}
+export function clipboardPaths(folder: Folder, paths: string[], absolute: boolean) {
+  return paths.map((path) => (absolute ? hostPath(folder, path) : path.replaceAll("/", folder.separator))).join("\n");
 }

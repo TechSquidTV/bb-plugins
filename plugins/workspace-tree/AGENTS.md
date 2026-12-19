@@ -3,8 +3,11 @@
 Read [README.md](README.md) before changing behavior.
 
 - Keep the three layers apart. `src/host` runs on the checkout's machine and owns the filesystem, Git and
-  watching. `src/server.ts` only checks that the thread still owns the environment and forwards the call.
-  `src/ui` renders. `src/shared` holds the contract and path helpers all three import.
+  watching. `src/server.ts` only finds the folder for a scope and forwards the call: a thread's environment,
+  which the thread must still own, or a project's default folder on the New thread screen. `src/ui` renders.
+  `src/shared` holds the contract and path helpers all three import.
+- Register Explorer on both screens with the same id: `experimental_tab` for threads and
+  `experimental_newThreadPanelAction` for the New thread screen.
 - Every path crosses the contract in `src/shared/contract.ts`, which rejects what `validPath` rejects. Give a
   new operation the same schema. Never retry a mutation; only reads are retried.
 - Confirm before a drag move, a replace, Trash or a permanent delete. Replaced items go to Trash first.

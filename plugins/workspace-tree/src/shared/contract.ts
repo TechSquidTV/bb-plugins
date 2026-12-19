@@ -28,21 +28,28 @@ const result = z.object({
   changed: paths,
   conflicts: paths,
 });
+// A thread browses its checkout. The New thread screen has none yet and browses the project's folder.
+const scope = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("thread"), threadId: z.string(), environmentId: z.string() }),
+  z.object({ kind: z.literal("project"), projectId: z.string() }),
+]);
 export type Entry = z.infer<typeof entry>;
 export type Operation = z.infer<typeof operation>;
 export type Result = z.infer<typeof result>;
+export type Scope = z.infer<typeof scope>;
+// `key` names the watch and the change signal it emits. See `watchKey`.
 export const contract = defineRpcContract({
   run: {
-    input: z.object({ root: z.string(), environmentId: z.string(), operation }),
+    input: z.object({ root: z.string(), key: z.string(), operation }),
     output: result,
   },
 });
-export const request = z.object({
-  threadId: z.string(),
-  environmentId: z.string(),
-  operation,
-});
+// The server adds the folder's machine: files outside a thread checkout open from there.
+export const tree = {
+  input: z.object({ scope, operation }),
+  output: result.extend({ hostId: z.string() }),
+};
 
 export const signals = {
-  changed: { payload: z.object({ environmentId: z.string() }) },
+  changed: { payload: z.object({ key: z.string() }) },
 };

@@ -1,4 +1,5 @@
 import type { experimental_usePanelTabs } from "@get-bb/plugin-sdk/app";
+import type { Scope } from "../shared/contract";
 import { validPath, ancestors, MAX_PATHS } from "../shared/paths";
 import { type Selection } from "./tree";
 export type Clip = { kind: "copy" | "move"; sources: string[] };
@@ -9,7 +10,9 @@ export type View = Selection & {
   scroll: number;
 };
 export const views = new Map<string, View>();
-export const keyFor = (thread: string, env: string) => JSON.stringify([thread, env]);
+// A thread keeps its view per checkout. The New thread screen keeps one per project.
+export const keyFor = (scope: Scope) =>
+  JSON.stringify(scope.kind === "thread" ? [scope.threadId, scope.environmentId] : [scope.kind, scope.projectId]);
 export const initial = (): View => ({
   expanded: new Set(),
   selected: [],
